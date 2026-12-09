@@ -1,0 +1,473 @@
+
+```html
+<!-- ... existing code ... -->
+          <div class="nav-links" aria-label="Main Navigation">
+            <a href="#courses">Courses</a>
+            <a href="#directory">Student Directory</a>
+            <a href="#contact">Contact</a>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openSetupModal()">
+<!-- ... existing code ... -->
+          <div class="hero-actions">
+            <a id="heroWhatsappBtn" href="#contact" target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span>Inquire on WhatsApp</span>
+            </a>
+            <a href="#directory" class="btn btn-outline">View Student Directory</a>
+          </div>
+        </div>
+
+        <!-- Sir's Faculty Profile Card -->
+<!-- ... existing code ... -->
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Student Directory (Name & Class Only — No Private Data or Controls) -->
+    <section id="directory" class="section" style="background: #f1f5f9; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+      <div class="container">
+        <div class="section-header">
+          <h3>Public Student Directory</h3>
+          <p>Enrolled students by name and class. Phone numbers, guardian details, subjects, and fee records are strictly private to Sir.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group" style="flex: 1; min-width: 240px;">
+            <input type="text" id="publicSearchBox" class="input" style="max-width: 320px;" oninput="renderPublicDirectory()"
+              placeholder="Search student name or class..." aria-label="Search public student directory" />
+
+            <select id="publicFilterClass" class="select" style="max-width: 240px;" onchange="renderPublicDirectory()" aria-label="Filter public directory by class">
+              <option value="All">All Classes (KG – 12th)</option>
+              <option value="Kindergarten (LKG / UKG)">Kindergarten (LKG / UKG)</option>
+              <option value="Class 1">Class 1</option>
+              <option value="Class 2">Class 2</option>
+              <option value="Class 3">Class 3</option>
+              <option value="Class 4">Class 4</option>
+              <option value="Class 5">Class 5</option>
+              <option value="Class 6">Class 6</option>
+              <option value="Class 7">Class 7</option>
+              <option value="Class 8">Class 8</option>
+              <option value="Class 9">Class 9</option>
+              <option value="Class 10">Class 10</option>
+              <option value="Class 11 (Plus Two 1st Year)">Class 11 (Plus Two 1st Year)</option>
+              <option value="Class 12 (Plus Two 2nd Year)">Class 12 (Plus Two 2nd Year)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <span id="publicDirectoryCount" class="badge" style="background: var(--primary-light); color: var(--primary-dark);">0 Students</span>
+          </div>
+        </div>
+
+        <div id="publicDirectoryEmpty" class="card hidden" style="text-align: center; padding: 2rem;">
+          <h4>No Matching Students</h4>
+          <p>No enrolled students match the current search or class filter.</p>
+        </div>
+
+        <div id="publicDirectoryGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Admission & Contact Section -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h3>Admission &amp; Direct Contact</h3>
+          <p>Reach out to Sir directly for enrollment inquiries, subject guidance, and fee details.</p>
+        </div>
+
+        <div class="timings-box">
+          <div>
+            <h4 style="color: var(--primary-dark); margin-bottom: 0.4rem;">Classes Offered</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              • Kindergarten (LKG / UKG) &amp; Primary (Class 1–5)<br />
+              • Middle &amp; High School (Class 6–10)<br />
+              • Higher Secondary / +2 (Class 11 &amp; 12)
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--primary-dark); margin-bottom: 0.4rem;">Privacy Assurance</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">
+              • Public visitors can view only Student Name &amp; Class.<br />
+              • Contact numbers, guardian details, and fee records remain protected inside Sir's private SAMS portal.
+            </p>
+          </div>
+          <div>
+            <h4 style="color: var(--primary-dark); margin-bottom: 0.4rem;">Direct Inquiry</h4>
+            <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.85rem;">
+              Contact Sir directly for admission details and seat availability.
+            </p>
+            <a id="footerWhatsappBtn" href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              Message Sir on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Footer -->
+<!-- ... existing code ... -->
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="admFee">Monthly Tuition Fee (₹) *</label>
+                <input type="number" id="admFee" class="input" min="0" step="50" value="1000" required />
+              </div>
+              <div class="form-group">
+                <label for="admStatus">Initial Fee Status</label>
+                <select id="admStatus" class="select">
+                  <option value="Pending">Pending (Unpaid)</option>
+                  <option value="Paid">Paid (Received)</option>
+                </select>
+              </div>
+            </div>
+<!-- ... existing code ... -->
+        <div class="form-group">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <label style="margin-bottom: 0;">Recommended Cloud Firestore Security Rules (public_students + private_students + settings)</label>
+            <button type="button" class="btn btn-outline btn-sm" onclick="copyFirestoreRules()">Copy Rules</button>
+          </div>
+          <pre id="firestoreRulesBlock" style="background: #0f172a; color: #e2e8f0; padding: 0.85rem; border-radius: 9px; font-size: 0.76rem; overflow-x: auto; line-height: 1.45;">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthorizedSir() {
+      return request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email == "REPLACE_WITH_SIR_EMAIL@gmail.com";
+    }
+
+    // Public visitors: read-only Name & Class. Only Sir can write/edit/delete.
+    match /public_students/{studentId} {
+      allow read: if true;
+      allow write: if isAuthorizedSir();
+    }
+
+    // Private student details (phone, guardian, subjects, fee status, notes): Sir ONLY.
+    match /private_students/{studentId} {
+      allow read, write: if isAuthorizedSir();
+    }
+
+    // Public tuition notice/info: readable by all, editable by Sir ONLY.
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAuthorizedSir();
+    }
+
+    // Admin login metadata: Sir ONLY.
+    match /admin_config/{docId} {
+      allow read, write: if isAuthorizedSir();
+    }
+  }
+}</pre>
+        </div>
+<!-- ... existing code ... -->
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="editFee">Monthly Fee (₹)</label>
+            <input type="number" id="editFee" class="input" min="0" step="50" required />
+          </div>
+          <div class="form-group">
+            <label for="editStatus">Fee Status</label>
+            <select id="editStatus" class="select">
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+            </select>
+          </div>
+        </div>
+<!-- ... existing code ... -->
+      let isLocalPreviewSession = false;
+      let currentFirebaseUser = null;
+      let publicStudents = [];
+      let unsubscribePublicStudents = null;
+      let unsubscribePrivateStudents = null;
+      let unsubscribePublicSettings = null;
+      let pendingAction = null;
+      let failedLoginAttempts = 0;
+      let lockoutUntil = 0;
+      let lockoutTimerInterval = null;
+
+      // ==================== SAFE STORAGE HELPERS ====================
+      function isPlaceholderConfig(cfg) {
+        if (!cfg || typeof cfg !== 'object') return true;
+        if (!cfg.apiKey || !cfg.projectId) return true;
+        const api = String(cfg.apiKey).toLowerCase();
+        const proj = String(cfg.projectId).toLowerCase();
+        return api.includes('your_') || api.includes('placeholder') || api.includes('xxx') || proj.includes('your-') || proj.includes('placeholder');
+      }
+
+      function loadLocalFallbackData() {
+        try {
+          const rawStudents = localStorage.getItem(STORAGE_KEYS.STUDENTS);
+          students = rawStudents ? JSON.parse(rawStudents) : [];
+          if (!Array.isArray(students)) students = [];
+        } catch (err) {
+          console.error('Failed to read local students:', err);
+          students = [];
+        }
+        publicStudents = students.map((s) => ({
+          uid: s.uid,
+          name: s.name || '',
+          class: s.studentClass || s.class || '',
+          updatedAt: s.updatedAt || s.createdAt || ''
+        }));
+
+        try {
+          const rawSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+          if (rawSettings) {
+            settings = { ...DEFAULT_SETTINGS, ...JSON.parse(rawSettings) };
+          }
+        } catch (err) {
+          console.error('Failed to read local settings:', err);
+          settings = { ...DEFAULT_SETTINGS };
+        }
+      }
+
+      function saveLocalFallbackData() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.STUDENTS, JSON.stringify(students));
+          localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+        } catch (err) {
+          console.error('Local storage write error:', err);
+        }
+      }
+
+      function loadFirebaseSetup() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.FIREBASE_SETUP);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            firebaseSetup = {
+              config: parsed.config || null,
+              usernameAlias: parsed.usernameAlias || 'sir_admin',
+              sirEmail: parsed.sirEmail || ''
+            };
+          }
+        } catch (err) {
+          console.error('Failed to load Firebase setup:', err);
+        }
+
+        if (EMBEDDED_FIREBASE_CONFIG && typeof EMBEDDED_FIREBASE_CONFIG === 'object' && !isPlaceholderConfig(EMBEDDED_FIREBASE_CONFIG)) {
+          firebaseSetup.config = EMBEDDED_FIREBASE_CONFIG;
+        }
+      }
+
+      function persistFirebaseSetup() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.FIREBASE_SETUP, JSON.stringify(firebaseSetup));
+        } catch (err) {
+          console.error('Failed to save Firebase setup:', err);
+        }
+      }
+
+      function parseConfigText(rawText) {
+        if (!rawText || !rawText.trim()) return null;
+        let cleaned = rawText.trim();
+        const eqIdx = cleaned.indexOf('=');
+        if (eqIdx !== -1 && !cleaned.trim().startsWith('{')) {
+          cleaned = cleaned.slice(eqIdx + 1).trim();
+        }
+        cleaned = cleaned.replace(/;\s*$/, '');
+        cleaned = cleaned.replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":').replace(/'/g, '"');
+        const obj = JSON.parse(cleaned);
+        if (isPlaceholderConfig(obj)) {
+          throw new Error('Firebase config appears to be a placeholder or missing apiKey/projectId.');
+        }
+        return obj;
+      }
+
+      function isAuthorizedSirEmail(email) {
+        const expected = (firebaseSetup.sirEmail || settings.sirEmail || '').trim().toLowerCase();
+        const actual = (email || '').trim().toLowerCase();
+        if (!actual) return false;
+        if (!expected) return true;
+        return actual === expected;
+      }
+
+      function buildPublicStudentPayload(name, studentClass) {
+        return {
+          name: (name || '').trim(),
+          class: (studentClass || '').trim(),
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function buildPrivateStudentPayload(raw) {
+        return {
+          admissionId: (raw.admissionId || '').trim(),
+          name: (raw.name || '').trim(),
+          guardianName: (raw.guardianName || '').trim(),
+          guardian: (raw.guardianName || '').trim(),
+          phone: (raw.phone || '').trim(),
+          studentClass: (raw.studentClass || '').trim(),
+          class: (raw.studentClass || '').trim(),
+          board: (raw.board || 'CHSE').trim(),
+          subjects: Array.isArray(raw.subjects) ? raw.subjects : [],
+          batchTiming: (raw.batchTiming || '').trim(),
+          monthlyFee: Number(raw.monthlyFee) || 0,
+          feeAmount: Number(raw.monthlyFee) || 0,
+          feeStatus: raw.feeStatus === 'Paid' ? 'Paid' : 'Pending',
+          lastPaidDate: raw.lastPaidDate || '',
+          notes: (raw.notes || '').trim(),
+          admissionDate: raw.admissionDate || getTodayFormatted(),
+          createdAt: raw.createdAt || new Date().toISOString(),
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function updateCloudBanner() {
+        const banner = document.getElementById('cloudStatusBanner');
+        const pill = banner.querySelector('.notice-pill');
+        const txt = document.getElementById('cloudStatusText');
+
+        if (isCloudConnected) {
+          banner.style.background = '#ecfdf5';
+          banner.style.borderBottomColor = '#a7f3d0';
+          banner.style.color = '#065f46';
+          pill.style.background = '#047857';
+          pill.textContent = 'Cloud Connected';
+          txt.textContent = `Firebase Auth & Firestore active (${firebaseSetup.config.projectId}). Public directory shows Name & Class only.`;
+        } else {
+          banner.style.background = '#fffbeb';
+          banner.style.borderBottomColor = '#fde68a';
+          banner.style.color = '#92400e';
+          pill.style.background = '#b45309';
+          pill.textContent = 'Local Preview / Demo Mode';
+          txt.textContent = 'Firebase is in Local Preview / Demo fallback mode. Configure Firebase in Cloud Setup for live cloud sync.';
+        }
+      }
+
+      // ==================== FIREBASE INITIALIZATION & LISTENERS ====================
+      async function initFirebaseEngine() {
+        if (typeof unsubscribePublicStudents === 'function') {
+          unsubscribePublicStudents();
+          unsubscribePublicStudents = null;
+        }
+        if (typeof unsubscribePrivateStudents === 'function') {
+          unsubscribePrivateStudents();
+          unsubscribePrivateStudents = null;
+        }
+        if (typeof unsubscribePublicSettings === 'function') {
+          unsubscribePublicSettings();
+          unsubscribePublicSettings = null;
+        }
+
+        if (isPlaceholderConfig(firebaseSetup.config)) {
+          isCloudConnected = false;
+          fbApp = null;
+          fbAuth = null;
+          fbDb = null;
+          updateCloudBanner();
+          renderPublicSite();
+          renderPublicDirectory();
+          return;
+        }
+
+        try {
+          for (const app of getApps()) {
+            await deleteApp(app);
+          }
+          fbApp = initializeApp(firebaseSetup.config);
+          fbAuth = getAuth(fbApp);
+          fbDb = getFirestore(fbApp);
+          isCloudConnected = true;
+          updateCloudBanner();
+
+          unsubscribePublicSettings = onSnapshot(
+            doc(fbDb, 'settings', 'public_info'),
+            (snap) => {
+              if (snap.exists()) {
+                settings = { ...DEFAULT_SETTINGS, ...settings, ...snap.data() };
+                renderPublicSite();
+                if (!document.getElementById('adminPortalView').classList.contains('hidden')) {
+                  populateSettingsForm();
+                }
+              }
+            },
+            (err) => {
+              console.warn('Public settings listener fallback:', err.message);
+            }
+          );
+
+          // Publicly readable directory: strictly { name, class, updatedAt }
+          unsubscribePublicStudents = onSnapshot(
+            collection(fbDb, 'public_students'),
+            (snapshot) => {
+              const list = [];
+              snapshot.forEach((docSnap) => {
+                const d = docSnap.data() || {};
+                list.push({
+                  uid: docSnap.id,
+                  name: d.name || '',
+                  class: d.class || d.studentClass || '',
+                  updatedAt: d.updatedAt || ''
+                });
+              });
+              list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || '')));
+              publicStudents = list;
+              renderPublicDirectory();
+            },
+            (err) => {
+              console.warn('Public students listener error:', err.message);
+            }
+          );
+
+          onAuthStateChanged(fbAuth, async (user) => {
+            if (user && !isAuthorizedSirEmail(user.email)) {
+              currentFirebaseUser = null;
+              await signOut(fbAuth);
+              showToast('Access denied: signed-in email is not authorized as Sir.', true);
+              return;
+            }
+
+            currentFirebaseUser = user || null;
+            if (user) {
+              isLocalPreviewSession = false;
+              await syncPrivateAdminConfig(user);
+              subscribePrivateStudents();
+              document.getElementById('adminSessionBadge').textContent = `Sir Cloud: ${user.email}`;
+              document.getElementById('publicWebsiteView').classList.add('hidden');
+              document.getElementById('adminPortalView').classList.remove('hidden');
+              populateSettingsForm();
+              updateKPIs();
+              renderRegister();
+            } else {
+              if (typeof unsubscribePrivateStudents === 'function') {
+                unsubscribePrivateStudents();
+                unsubscribePrivateStudents = null;
+              }
+              if (!isLocalPreviewSession) {
+                document.getElementById('adminPortalView').classList.add('hidden');
+                document.getElementById('publicWebsiteView').classList.remove('hidden');
+                renderPublicDirectory();
+              }
+            }
+          });
+        } catch (err) {
+          console.error('Firebase initialization failed:', err);
+          isCloudConnected = false;
+          updateCloudBanner();
+          renderPublicDirectory();
+          showToast('Firebase config error: ' + err.message, true);
+        }
+      }
+
+      async function syncPrivateAdminConfig(user) {
+        if (!fbDb || !user) return;
+        try {
+          const cfgRef = doc(fbDb, 'admin_config', 'portal_meta');
+          const snap = await getDoc(cfgRef);
+          if (snap.exists()) {
+            const data = snap.data();
+            settings = {
+              ...DEFAULT_SETTINGS,
+              ...settings,
+              adminUsername: data.adminUsername || firebaseSetup.usernameAlias || 'sir_admin',
+              sirEmail: data.sirEmail || firebaseSetup.sirEmail || user.email,
+              credentialHint: data.credentialHint || ''
+            };
+          } else {
+            await setDoc(cfgRef, {
+              adminUsername: firebaseSetup.usernameAlias || 'sir_admin',
+              sirEmail: firebaseSetup.sirEmail || user.email,
+              credentialHint: settings.credentialHint || '',
+              updatedAt: new Date().toISOString()
+            }, { merge: true });
+  
